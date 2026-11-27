@@ -56,11 +56,11 @@ public class StudentRepository {
             String errorMessage = String.format("The id %s does not exists in the system.", id);
             throw new RuntimeException(errorMessage);
         } else {
-             var existingStudent = optionalStudent.orElseThrow();
-             // Update only properties that is editable by the end user
-             existingStudent.setFirstName(updatedStudent.getFirstName());
-             existingStudent.setLastName(updatedStudent.getLastName());
-             existingStudent.setCourseSection(updatedStudent.getCourseSection());
+            var existingStudent = optionalStudent.orElseThrow();
+            // Update only properties that is editable by the end user
+            existingStudent.setFirstName(updatedStudent.getFirstName());
+            existingStudent.setLastName(updatedStudent.getLastName());
+            existingStudent.setCourseSection(updatedStudent.getCourseSection());
 //             existingStudent.setPicture(updatedStudent.getPicture());
 
             updatedStudent = entityManager.merge(existingStudent);
@@ -70,7 +70,7 @@ public class StudentRepository {
 
     @Transactional
     public void delete(Student existingStudent) {
-         // Write code to throw a RuntimeException if this entity contains child records
+        // Write code to throw a RuntimeException if this entity contains child records
 
         if (entityManager.contains(existingStudent)) {
             entityManager.remove(existingStudent);

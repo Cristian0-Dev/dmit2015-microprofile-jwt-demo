@@ -7,7 +7,7 @@ import org.eclipse.microprofile.auth.LoginConfig;
 
 @ApplicationPath("/restapi")
 @LoginConfig(authMethod = "MP-JWT", realmName = "dmit2015-realm")
-@DeclareRoles({"Sales","Shipping","Administration"}) // TODO replace ROLE1, ROLE2, ROLE3 with ro
+@DeclareRoles({"Sales","Shipping","Administration"})
 public class JaxRsApplication extends Application {
 
 }

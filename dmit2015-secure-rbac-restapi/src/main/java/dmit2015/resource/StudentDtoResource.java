@@ -42,8 +42,8 @@ public class StudentDtoResource {
         ).build();
     }
 
-    @Path("{id}")
     @RolesAllowed({"Sales","Shipping","Administration"})
+    @Path("{id}")
     @GET    // This method only accepts HTTP GET requests.
     public Response findStudentByIdStudentById(@PathParam("id") Long id) {
         Student existingStudent = studentRepository.findById(id).orElseThrow(NotFoundException::new);
